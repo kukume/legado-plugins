@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>Legado</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <header>
+      <button id="back" class="icon" title="返回书架" hidden>←</button>
+      <h1 id="title">书架</h1>
+      <button id="refresh" class="icon" title="刷新书架">⟳</button>
+      <button id="toc-button" class="icon" title="目录" hidden>☰</button>
+      <button id="settings-button" class="icon" title="设置">⚙</button>
+    </header>
+
+    <section id="overlay-bar" aria-label="阅读浮层" hidden>
+      <div class="segmented" role="radiogroup" aria-label="浮层模式">
+        <label><input type="radio" name="mode" value="input" /><span>输入框</span></label>
+        <label><input type="radio" name="mode" value="element" /><span>网页元素</span></label>
+      </div>
+      <button id="toggle">显示浮层</button>
+      <button id="pick">选取位置</button>
+      <label class="check" id="auto-label"><input type="checkbox" id="auto" /><span>在此网站自动显示</span></label>
+      <p id="picking" class="picking" hidden>
+        <span>正在网页中选取位置：↑ ↓ 扩大或缩小，Enter 确定</span>
+        <button id="cancel-pick">取消选取（Esc）</button>
+      </p>
+      <p id="overlay-message" class="message" role="status" hidden></p>
+    </section>
+
+    <main>
+      <div id="shelf">
+        <input id="filter" type="search" placeholder="搜索书名、作者" />
+        <p id="shelf-message" class="message" role="status" hidden></p>
+        <ul id="books" class="list"></ul>
+      </div>
+
+      <div id="toc" hidden>
+        <ul id="chapters" class="list"></ul>
+      </div>
+
+      <div id="reader" hidden>
+        <h2 id="chapter-title"></h2>
+        <section id="overlay-card" aria-label="浮层阅读" hidden>
+          <p class="card-title">正在网页浮层中阅读</p>
+          <p id="overlay-progress" class="card-progress"></p>
+          <div class="row">
+            <button id="prev-page">上一段</button>
+            <button id="next-page">下一段</button>
+          </div>
+          <label class="check"><input type="checkbox" id="panel-text" /><span>同时在侧边栏显示正文</span></label>
+        </section>
+        <div id="content"></div>
+        <p id="reader-message" class="message" role="status" hidden></p>
+        <button id="retry" hidden>重试</button>
+        <nav>
+          <button id="prev-chapter">上一章</button>
+          <button id="next-chapter">下一章</button>
+        </nav>
+      </div>
+
+      <form id="settings" hidden>
+        <label>服务器地址<input name="address" placeholder="http://192.168.1.10:8080" autocomplete="off" spellcheck="false" /></label>
+        <label>API Key<input name="apiKey" type="password" placeholder="lgd_…" autocomplete="off" /></label>
+        <p class="hint">在阅读 Web 的“我的 → API Key”中创建。保存时浏览器会询问是否允许访问这个服务器。</p>
+        <h2>浮层</h2>
+        <label>每段最多字数<input name="maxChars" type="number" min="0" max="5000" /></label>
+        <label>字号（px）<input name="fontSize" type="number" min="0" max="72" /></label>
+        <p class="hint">填 0 表示自动：字数铺满所在位置，字号跟随网页。</p>
+        <label>文字颜色<input name="color" placeholder="留空则跟随网页，如 #888888" spellcheck="false" /></label>
+        <label class="check"><input name="showProgress" type="checkbox" /><span>在末尾显示当前段 / 本章总段数</span></label>
+        <h2>翻页</h2>
+        <label class="check"><input name="wheelPaging" type="checkbox" /><span>按住 Alt（Mac 为 Option）滚动滚轮翻页</span></label>
+        <label class="check"><input name="sideButtons" type="checkbox" /><span>鼠标侧键翻页（前进键下一段，后退键上一段）</span></label>
+        <p class="hint">鼠标在网页任何位置都可以，只在浮层显示时生效；浮层关闭后滚轮和侧键恢复原样。在浮层上点左键、右键也可以翻页。</p>
+        <button type="submit" class="primary">保存</button>
+        <p id="settings-message" class="message" role="status" hidden></p>
+        <h2>快捷键</h2>
+        <dl id="shortcuts"></dl>
+        <button type="button" id="edit-shortcuts">修改快捷键</button>
+      </form>
+    </main>
+    <script src="sidepanel.js"></script>
+  </body>
+</html>

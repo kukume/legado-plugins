@@ -1,0 +1,21 @@
+{
+  "name": "legado-chrome",
+  "private": true,
+  "version": "1.0.0",
+  "description": "在任意网页里读书架上的小说：对接阅读 Web（legado-web）的开放接口",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "watch": "node build.mjs --watch",
+    "check": "tsc",
+    "test": "tsc && node --test 'test/*.test.ts'",
+    "package": "npm test && npm run build && cd dist && zip -qr ../legado-chrome-$npm_package_version.zip ."
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.10",
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "typescript": "^6.0.3"
+  }
+}
